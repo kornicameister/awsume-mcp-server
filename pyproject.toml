@@ -1,0 +1,87 @@
+[project]
+name = "awsume-mcp-server"
+version = "0.1.0"
+description = "FastMCP server wrapping awsume Python functionality for AWS credential management"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp<3",
+    "awsume>=4.5.4",
+    "sh>=2.2.2",
+]
+authors = [
+    { name = "Tomasz Trebski", email = "kornicameister@gmail.com"},
+]
+license = { text = "MIT" }
+
+[project.scripts]
+awsume-mcp-server = "awsume_mcp_server:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.14.10",
+    "mypy>=1.19.1",
+    "inline-snapshot>=0.31.1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "--cov=src --cov-report=term-missing --cov-report=html"
+asyncio_mode = "auto"
+markers = [
+    "integration: marks tests as integration tests (deselect with '-m \"not integration\"')",
+    "client_process: marks tests that spawn client processes (deselect with '-m \"not client_process\"')",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "N",   # pep8-naming
+    "UP",  # pyupgrade
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "SIM", # flake8-simplify
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+show_error_codes = true
+mypy_path = "stubs"
+disable_error_code = ["no-any-return", "operator", "arg-type"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["tests/*"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]
