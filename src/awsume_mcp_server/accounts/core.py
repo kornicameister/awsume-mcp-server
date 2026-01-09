@@ -49,8 +49,8 @@ async def get_accounts_paginated(
             try:
                 cursor_data = json.loads(base64.b64decode(cursor).decode())
                 start_index = cursor_data.get("start", 0)
-            except Exception:
-                raise RuntimeError("Invalid cursor")
+            except Exception as e:
+                raise RuntimeError("Invalid cursor") from e
 
         # Get page slice
         end_index = start_index + page_size
@@ -62,7 +62,9 @@ async def get_accounts_paginated(
             cursor_data = {"start": end_index}
             next_cursor = base64.b64encode(json.dumps(cursor_data).encode()).decode()
 
-        return PaginatedAccountsResponse(accounts=page_accounts, nextCursor=next_cursor)
+        return PaginatedAccountsResponse(
+            accounts=page_accounts, next_cursor=next_cursor
+        )
 
     except Exception as e:
         raise RuntimeError(f"Failed to list accounts: {str(e)}") from e

@@ -1,6 +1,6 @@
 """Tests for awsume MCP server tools."""
 
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 import pytest
 from fastmcp import Client
@@ -8,7 +8,7 @@ from fastmcp import Client
 from awsume_mcp_server import mcp
 
 
-async def test_list_profiles_returns_paginated_profiles():
+async def test_list_profiles_returns_paginated_profiles() -> None:
     """Test that list_profiles returns properly paginated profile data."""
     mock_shell_output = """
 PROFILE                TYPE    SOURCE    MFA    REGION        PARTITION    ACCOUNT
@@ -32,7 +32,7 @@ test-user              User    None      Yes    us-west-2     aws          98765
             assert response.profiles[1].type == "user"
 
 
-async def test_list_accounts_returns_paginated_accounts():
+async def test_list_accounts_returns_paginated_accounts() -> None:
     """Test that list_accounts returns properly paginated account data."""
     mock_shell_output = """
 PROFILE                TYPE    SOURCE    MFA    REGION        PARTITION    ACCOUNT
@@ -52,10 +52,13 @@ test-user              User    None      Yes    us-west-2     aws          98765
             assert len(response.accounts) == 2
 
 
-async def test_assume_role_with_mfa_token():
+async def test_assume_role_with_mfa_token() -> None:
     """Test that assume_role passes MFA token correctly."""
     with patch("awsume_mcp_server.auth.core.shell") as mock_shell:
-        mock_shell.return_value = '{"AccessKeyId": "AKIA123", "SecretAccessKey": "secret", "SessionToken": "token"}'
+        mock_shell.return_value = (
+            '{"AccessKeyId": "AKIA123", "SecretAccessKey": "secret", '
+            '"SessionToken": "token"}'
+        )
 
         async with Client(mcp) as client:
             result = await client.call_tool(
@@ -67,7 +70,7 @@ async def test_assume_role_with_mfa_token():
             assert hasattr(response, "credentials")
 
 
-async def test_assume_role_error_handling():
+async def test_assume_role_error_handling() -> None:
     """Test that assume_role handles errors gracefully."""
     with patch(
         "awsume_mcp_server.auth.core.shell", side_effect=Exception("Assume error")

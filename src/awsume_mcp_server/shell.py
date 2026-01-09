@@ -76,7 +76,8 @@ def get_shell() -> sh.Command:
         if _shell is None:
             raise RuntimeError(
                 "No properly configured shell found for awsume. "
-                "Please ensure awsume is properly installed and configured in fish, bash, or zsh."
+                "Please ensure awsume is properly installed and configured "
+                "in fish, bash, or zsh."
             )
         else:
             print(f"Using shell: {_shell}")

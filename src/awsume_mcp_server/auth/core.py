@@ -32,9 +32,9 @@ async def assume_aws_role(
 
     try:
         result = shell("-c", cmd)
-        
+
         env_output = str(result).strip()
-        env_output = re.sub(r'\x1b\[[0-9;]*[mK]', '', env_output)
+        env_output = re.sub(r"\x1b\[[0-9;]*[mK]", "", env_output)
 
         if env_output:
             creds = {}

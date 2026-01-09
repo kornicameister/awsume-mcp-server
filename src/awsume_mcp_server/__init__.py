@@ -1,7 +1,5 @@
 """FastMCP server wrapping awsume CLI functionality for AWS credential management."""
 
-from typing import Optional
-
 from fastmcp import Context, FastMCP
 
 from .tools import assume_aws_role, get_accounts_paginated, get_profiles_paginated
@@ -31,8 +29,10 @@ async def list_profiles(
         ctx: FastMCP context
         page_size: Number of profiles per page (default: 50)
         cursor: Pagination cursor for next page
-        profile_type: Filter by profile type ('user' or 'role'). If None, returns all profiles.
-        sort_by: Sort profiles by attribute: 'name', 'type', 'account_id', 'region', 'mfa_required' (default: 'name')
+        profile_type: Filter by profile type ('user' or 'role').
+            If None, returns all profiles.
+        sort_by: Sort profiles by attribute: 'name', 'type', 'account_id',
+            'region', 'mfa_required' (default: 'name')
 
     Returns:
         Paginated response with profiles and next cursor

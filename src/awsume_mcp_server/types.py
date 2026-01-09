@@ -24,14 +24,14 @@ class PaginatedProfilesResponse(BaseModel):
     """Paginated response for profiles."""
 
     profiles: list[ProfileInfo]
-    nextCursor: str | None = None
+    next_cursor: str | None = None
 
 
 class PaginatedAccountsResponse(BaseModel):
     """Paginated response for accounts."""
 
     accounts: list[AccountInfo]
-    nextCursor: str | None = None
+    next_cursor: str | None = None
 
 
 class CredentialsInfo(BaseModel):
