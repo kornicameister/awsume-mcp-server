@@ -1,11 +1,11 @@
 # AWSume MCP Server
 
-FastMCP server wrapping [awsume](https://awsu.me/) Python functionality for AWS credential management.
+FastMCP server wrapping [awsume](https://github.com/trek10inc/awsume) Python functionality for AWS credential management.
 
 ## Features
 
 - **list_profiles**: List all available AWS profiles from awsume configuration
-- **list_accounts**: List AWS accounts accessible through current profiles  
+- **list_accounts**: List AWS accounts accessible through current profiles
 - **assume_role**: Assume an AWS role using awsume and return session information
 
 ## Requirements
@@ -20,10 +20,10 @@ FastMCP server wrapping [awsume](https://awsu.me/) Python functionality for AWS 
 
 ```bash
 # Run directly with uvx
-uvx --from git+https://github.com/your-repo/awsume-mcp-server awsume-mcp-server
+uvx --from git+https://github.com/kornicameister/awsume-mcp-server awsume-mcp-server
 
 # Or install and run
-uvx install git+https://github.com/your-repo/awsume-mcp-server
+uvx install git+https://github.com/kornicameister/awsume-mcp-server
 uvx awsume-mcp-server
 ```
 
@@ -31,7 +31,7 @@ uvx awsume-mcp-server
 
 ```bash
 # Clone and setup
-git clone <repo-url>
+git clone https://github.com/kornicameister/awsume-mcp-server.git
 cd awsume-mcp-server
 uv sync --group dev
 
@@ -57,6 +57,7 @@ uv run python -m awsume_mcp_server
 Lists all AWS profiles configured in awsume.
 
 **Returns:**
+
 ```json
 [
   {
@@ -67,7 +68,7 @@ Lists all AWS profiles configured in awsume.
     "region": "us-east-1"
   },
   {
-    "name": "my-user", 
+    "name": "my-user",
     "type": "user",
     "region": "us-west-2",
     "mfa_serial": "arn:aws:iam::123456789012:mfa/user"
@@ -80,6 +81,7 @@ Lists all AWS profiles configured in awsume.
 Lists AWS accounts accessible through configured profiles.
 
 **Returns:**
+
 ```json
 [
   {
@@ -87,7 +89,7 @@ Lists AWS accounts accessible through configured profiles.
     "profiles": [
       {
         "name": "my-role",
-        "type": "role", 
+        "type": "role",
         "arn": "arn:aws:iam::123456789012:role/MyRole"
       }
     ]
@@ -100,12 +102,14 @@ Lists AWS accounts accessible through configured profiles.
 Assumes an AWS role and returns session information.
 
 **Parameters:**
+
 - `profile_name` (required): Name of the AWS profile to assume
 - `mfa_token` (optional): MFA token if required
 - `role_duration` (optional): Duration in seconds for the assumed role session
 - `region` (optional): AWS region to use
 
 **Returns:**
+
 ```json
 {
   "profile_name": "my-role",
